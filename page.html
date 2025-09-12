@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Styled Popup Card</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #0f172a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .popup {
+      background: rgba(31, 41, 55, 0.95);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      width: 90%;
+      max-width: 900px;
+      padding: 24px 28px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      overflow-y: auto;
+      max-height: 90vh;
+      color: #f9fafb;
+    }
+
+    /* Close Button */
+    .close-btn {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      color: #9ca3af;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+    .close-btn:hover {
+      color: #f87171;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+
+    p.description {
+      font-size: 1rem;
+      color: #d1d5db;
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+
+    .divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.1);
+      margin: 16px 0;
+    }
+
+    /* Section titles */
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    /* Tags */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .tag {
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #1f2937;
+    }
+    .blue { background: #bfdbfe; }
+    .green { background: #bbf7d0; }
+    .purple { background: #e9d5ff; }
+    .pink { background: #fbcfe8; }
+    .yellow { background: #fef9c3; }
+    .red { background: #fecaca; }
+    .orange { background: #fed7aa; }
+    .teal { background: #99f6e4; }
+
+    /* Projects */
+    .project {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .project button {
+      width: 100%;
+      background: none;
+      border: none;
+      color: #f3f4f6;
+      padding: 14px 0;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: color 0.3s;
+    }
+    .project button:hover {
+      color: #93c5fd;
+    }
+    .project-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+    .project-content p {
+      font-size: 0.95rem;
+      color: #d1d5db;
+      padding-bottom: 14px;
+      line-height: 1.6;
+    }
+    .rotate {
+      transform: rotate(180deg);
+      transition: transform 0.3s;
+    }
+
+    /* Action Button */
+    .action-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: #1f2937;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      margin-top: 22px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .action-btn:hover {
+      background: linear-gradient(90deg, #7c3aed, #db2777);
+    }
+
+    /* Responsive */
+    @media (min-width: 700px) {
+      h2 { font-size: 2rem; }
+      p.description { font-size: 1.05rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="popup" id="popup">
+    <!-- Close Icon -->
+    <button class="close-btn" onclick="closePopup()">✕</button>
+
+    <!-- Title -->
+    <h2>AI-Powered Backend Developer Role</h2>
+
+    <!-- Description -->
+    <p class="description">
+      Build scalable backend systems with AI-driven recommendation engines, 
+      predictive analytics, and NLP APIs. Work on distributed microservices, 
+      high-volume databases, and secure API integrations to power enterprise applications.
+    </p>
+
+    <div class="divider"></div>
+
+    <!-- Skills -->
+    <div>
+      <div class="section-title">Skills</div>
+      <div class="tags">
+        <span class="tag blue">Java</span>
+        <span class="tag green">Spring Boot</span>
+        <span class="tag purple">MySQL</span>
+        <span class="tag teal">Docker</span>
+        <span class="tag orange">Kubernetes</span>
+        <span class="tag red">Redis</span>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Keywords -->
+    <div>
+      <div class="section-title">Keywords</div>
+      <div class="tags">
+        <span class="tag pink">Microservices</span>
+        <span class="tag yellow">API</span>
+        <span class="tag red">Security</span>
+        <span class="tag green">Scalability</span>
+        <span class="tag purple">Machine Learning</span>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Projects -->
+    <div>
+      <div class="section-title">Projects</div>
+
+      <div class="project">
+        <button onclick="toggleProject(this)">
+          Smart Job Recommendation System
+          <span>▼</span>
+        </button>
+        <div class="project-content">
+          <p>
+            Designed an AI-powered job portal that suggests opportunities based on 
+            user skills and history. Integrated NLP resume parsing, scalable APIs, 
+            and handled 500k+ users seamlessly.
+          </p>
+        </div>
+      </div>
+
+      <div class="project">
+        <button onclick="toggleProject(this)">
+          Real-Time Fraud Detection API
+          <span>▼</span>
+        </button>
+        <div class="project-content">
+          <p>
+            Built a microservice with ML-based anomaly detection. Leveraged Kafka 
+            streams, Redis caching, and Spring Boot to cut fraud by 45% in testing.
+          </p>
+        </div>
+      </div>
+
+      <div class="project">
+        <button onclick="toggleProject(this)">
+          AI-Based Resume Parser
+          <span>▼</span>
+        </button>
+        <div class="project-content">
+          <p>
+            Engineered a resume parser using NLP + deep learning models to extract 
+            structured data from resumes. Integrated with hiring platforms, reaching 
+            92% accuracy over 10k+ samples.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Button -->
+    <button class="action-btn">Apply Now</button>
+  </div>
+
+  <script>
+    function toggleProject(btn) {
+      const content = btn.nextElementSibling;
+      const icon = btn.querySelector("span");
+
+      if (content.style.maxHeight) {
+        content.style.maxHeight = null;
+        icon.classList.remove("rotate");
+      } else {
+        content.style.maxHeight = content.scrollHeight + "px";
+        icon.classList.add("rotate");
+      }
+    }
+
+    function closePopup() {
+      document.getElementById("popup").style.display = "none";
+    }
+  </script>
+
+</body>
+</html>

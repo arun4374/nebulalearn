@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Coming Soon | NebulaLearn</title>
+  <meta name="description" content="NebulaLearn Coming Soon – exciting new features launching soon." />
+  <link rel="stylesheet" href="src/style/page.css">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet"/>
+  <style>
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .badge {
+        padding: 0.4rem 1rem;
+        font-size: 16px;
+        background-color: var(--bg);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        column-gap: 5px;
+        position: fixed;
+        top: 20px;
+        left: 40px;
+    }
+    a:hover {
+        text-decoration: none;
+    }
+    
+  </style>
+</head>
+<body>
+
+  <div class="floating s1">⭐</div>
+  <div class="floating s2">🚀</div>
+  <div class="floating s3">🤖</div>
+  <div class="floating s4">📚</div>
+  <div class="floating s5">🌌</div>
+  <div class="floating s6">💡</div>
+
+  <main>
+    <a class="badge pull" href="../index.html"><i class="ri-arrow-left-line"></i>Home</a>
+    <h1>🚀 Coming Soon</h1>
+    <p>We’re building powerful new features at <strong>NebulaLearn</strong> to help you explore careers smarter. Stay tuned!</p>
+
+    
+    <div class="countdown" id="countdown">
+      <div class="time-box"><span id="days">00</span><div class="label">Days</div></div>
+      <div class="time-box"><span id="hours">00</span><div class="label">Hours</div></div>
+      <div class="time-box"><span id="minutes">00</span><div class="label">Minutes</div></div>
+      <div class="time-box"><span id="seconds">00</span><div class="label">Seconds</div></div>
+    </div>
+
+    <button class="btn">Notify Me</button>
+  </main>
+
+  <footer>
+    © <span id="year"></span> NebulaLearn. All rights reserved.
+  </footer>
+
+<script src="src/script/page.js"></script>
+</body>
+</html>

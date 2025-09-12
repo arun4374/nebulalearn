@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+   <html lang="en">
+   <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+       <title>AI-Career Asistant</title>
+
+      <meta name="description" content="AI-powered career assistant to match your skills with ideal job roles, interactive development roadmaps, and project ideas.">
+      <meta name="keywords" content="AI career assistant, job matching, development roadmap, full-stack developer, tech skills, project ideas, NebulaLearn, trending domains, interactive learning">
+
+      
+      <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet"/>
+
+      <!-- CSS style  -->
+      <link rel="stylesheet" href="src/style/main.css">
+
+
+      <!-- Google Icon  -->
+       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
+
+       <link href="https://fonts.googleapis.com/css?family=Inter" rel="stylesheet">
+
+       <!-- Font  -->
+        <link rel="preconnect" href="https://rsms.me/">
+        <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+
+         <!-- preload img  -->
+
+         <link rel="preload"  href="src/img/hero-dark.jpg" fetchpriority="high" as="image">
+      <style>
+       
+            .loading-container {
+               position: absolute;
+               top: 50%;
+               left: 50%;
+               border-radius: 50%;
+               height: 96px;
+               width: 96px;
+               animation: rotate_3922 1.2s linear infinite;
+               background-color: #9b59b6;
+               background-image: linear-gradient(#9b59b6, #84cdfa, #5ad1cd);
+               z-index: 9999;
+            }
+            .hidden {
+               display: none;
+            }
+
+            .loading-container span {
+               position: absolute;
+               border-radius: 50%;
+               height: 100%;
+               width: 100%;
+               background-color: #9b59b6;
+               background-image: linear-gradient(#9b59b6, #84cdfa, #5ad1cd);
+            }
+
+            .loading-container span:nth-of-type(1) {
+               filter: blur(5px);
+            }
+
+            .loading-container span:nth-of-type(2) {
+               filter: blur(10px);
+            }
+
+            .loading-container span:nth-of-type(3) {
+               filter: blur(25px);
+            }
+
+            .loading-container span:nth-of-type(4) {
+               filter: blur(50px);
+            }
+
+            .loading-container::after {
+               content: "";
+               position: absolute;
+               top: 10px;
+               left: 10px;
+               right: 10px;
+               bottom: 10px;
+               background-color: #020A11;
+               border: solid 5px  #020A11;
+               border-radius: 50%;
+            }
+
+            @keyframes rotate_3922 {
+            from {
+               transform: translate(-50%, -50%) rotate(0deg);
+            }
+
+            to {
+               transform: translate(-50%, -50%) rotate(360deg);
+            }
+            }
+
+      </style>
+     
+   </head>
+   <body>
+      <div id="results" class="card-container">
+         <button class="close-btn-card" style="display: none;" ><i class="ri-close-fill"></i></button>
+         <div class="loading-container hidden">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+         </div>
+      </div>
+      <div id="toast" class="toast">
+         <i class="ri-error-warning-line"></i>
+         <span>At least select 3 skills.</span>
+         <div class="progress"></div>
+      </div>
+      <!-- internet warning  -->
+      <div class="internet-toast" id="internet-toast">
+         <i id="toast-icon"></i>
+         <h3 id="toast-text"></h3>
+      </div>
+
+      <!-- Nav bar  -->
+      <header>
+            <div class="navbar" id="navbar">
+               <div class="nav-logo">
+                  <div class="logo">
+                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="graduation-cap" class="lucide lucide-graduation-cap text-white text-lg"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path><path d="M22 10v6"></path><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path>
+                     </svg>
+                  </div>
+                  <a href="#">NebulaLearn</a>
+               </div>
+               <div class="nav-link">
+                  <ul>
+                     <li><a href="#">Home</a></li>
+                     <li><a href="#"></a></li>
+                     <li><a href="#section3">Features</a></li>
+                     <li><a href="contact.html">Contact</a></li>
+                  </ul>
+               </div>
+               <div class="nav_right">
+                  <div class="theme_switcher">
+                     <span class="theme_toggle">
+                        <i class="ri-sun-line"></i>
+                     </span>
+                     <div class="theme_popup" id="theme-popup">
+                        <button class="theme-link"><i class="ri-sun-line"></i> Light (Beta) </button>
+                        <button onclick="setTheme('dark')" class="theme-link"><i class="ri-moon-line"></i> Dark </button>
+                        <button class="theme-link"><i class="ri-macbook-line"></i> System </button>
+                     </div>
+                  </div>
+                  <button class="button">Get Start</button>
+                  <span class="hamburgar-menu"><i class="ri-menu-3-line"></i></span>
+               </div>
+            </div>
+      </header>
+      
+      <main>
+
+         <div class="main-section">
+            
+            <section class="hero">
+               <span class="hero-lable" >Choose Your Career With AI Help <i class="ri-sparkling-2-line"></i></span>
+               <div class="hero-section">
+                  <h1 class="hero-title">Turn Skills Into Career - Instantly</h1>
+                  <p>AI matches your skills with the perfect job roles, roadmaos, and project ideas. From learning skills to landing jobs - your journey begins here.</p>
+
+                  <div class="input-feild">
+                     <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gray-600 absolute left-6 top-1/2 -translate-y-1/2" style="color: rgb(128, 128, 128);">
+                        <path d="M21 21L14.9497 14.9497M14.9497 14.9497C16.2165 13.683 17 11.933 17 10C17 6.13401 13.866 3 10 3C6.13401 3 3 6.13401 3 10C3 13.866 6.13401 17 10 17C11.933 17 13.683 16.2165 14.9497 14.9497Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        </path>
+                     </svg>
+
+                     <input type="text" class="hero-input-feild" autocorrect="off" autocomplete="off" placeholder="Enter your skills 'Java, Python, RestAPI, React' ">
+                     <a href="#" id="submitBtn">search</a>
+                  </div>
+                  <div class="tag-box">
+                     <!-- <span class="material-symbols-outlined">sentiment_dissatisfied</span> -->
+                     <ul></ul>
+                  </div>
+               </div>
+               
+               <!-- <section class="marque-menu">
+                 <div class="scroll left" style="--t:22s;">
+                     <div class="track">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>Javascript</span>
+                        <span>React JS</span>
+                        <span>Node JS</span>
+                        <span>SQL</span>
+                        <span>Git</span>
+                        <span>AWS</span>
+                        <span>AZURE</span>
+                        <span>MongoDB</span>
+                        <span>Express</span>
+                        <span>Python</span>
+                        <span>Django</span>
+                        <span>Flask</span>
+                        <span>TypeScript</span>
+                        <span>Docker</span>
+                        <span>Kubernetes</span>
+                        
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>Javascript</span>
+                        <span>React JS</span>
+                        <span>Node JS</span>
+                        <span>SQL</span>
+                        <span>Git</span>
+                        <span>AWS</span>
+                        <span>AZURE</span>
+                        <span>MongoDB</span>
+                        <span>Express</span>
+                        <span>Python</span>
+                        <span>Django</span>
+                        <span>Flask</span>
+                        <span>TypeScript</span>
+                        <span>Docker</span>
+                        <span>Kubernetes</span>
+                     </div>
+                  </div>
+
+                  
+                  <div class="scroll right" style="--t:35s">
+                     <div class="track">
+                        <span>Web Developer</span>
+                        <span>Data Analyst</span>
+                        <span>Software Developer</span>
+                        <span>Graphis Designer</span>
+                        <span>Full Stack Developer</span>
+                        <span>Product Designer</span>
+                        <span>Cad Designer</span>
+                        <span>Human Resources</span>
+                        <span>Data Scientist</span>
+                        <span>AI Engineer</span>
+                        <span>Blockchain Developer</span>
+                        <span>Blockchain Developer</span>
+                        <span>Technical support Engineer</span>
+                        
+                        <span>Web Developer</span>
+                        <span>Data Analyst</span>
+                        <span>Software Developer</span>
+                        <span>Graphis Designer</span>
+                        <span>Full Stack Developer</span>
+                        <span>Product Designer</span>
+                        <span>Cad Designer</span>
+                        <span>Human Resources</span>
+                        <span>Data Scientist</span>
+                        <span>AI Engineer</span>
+                        <span>Blockchain Developer</span>
+                        <span>Blockchain Developer</span>
+                        <span>Technical support Engineer</span>
+                     </div>
+                  </div>
+
+                  
+                  <div class="scroll left" style="--t:22s">
+                     <div class="track">
+                        <span>Linux</span>
+                        <span>Shell</span>
+                        <span>Redis</span>
+                        <span>GraphQL</span>
+                        <span>Firebase</span>
+                        <span>Supabase</span>
+                        <span>Vercel</span>
+                        <span>Netlify</span>
+                        
+                        <span>Linux</span>
+                        <span>Shell</span>
+                        <span>Redis</span>
+                        <span>GraphQL</span>
+                        <span>Firebase</span>
+                        <span>Supabase</span>
+                        <span>Vercel</span>
+                        <span>Netlify</span>
+                     </div>
+                  </div>
+
+               </section> -->
+               <!-- <div id="loading">loading</div> -->
+             
+               
+            </section>
+
+            
+
+         <!-- Job Modal -->
+         <div id="jobModal">
+            <div class="popup">
+               <button class="close-btn" id="close-btn" >✕</button>
+
+               <h2 id="modalRole">Role Title</h2>
+               <p id="modalDesc" class="description">Job description goes here.</p>
+
+               <div class="divider"></div>
+               <div>
+               <div class="section-title">Tech Stack</div>
+               <div class="tags" id="modalTech"></div>
+               </div>
+
+               <div class="divider"></div>
+               <div>
+               <div class="section-title">Keywords</div>
+               <div class="tags" id="modalKeywords"></div>
+               </div>
+
+               <div class="divider"></div>
+               <div>
+               <div class="section-title">Projects</div>
+               <div id="modalProjects"></div>
+               </div>
+
+               <a id="modalRoadmap" href="#" target="_blank" class="action-btn">View Roadmap</a>
+            </div>
+         </div>
+
+
+         </div>
+       </main>
+       <!-- Trending  -->
+
+      <section class="trending-section" id="section1">
+         <section class="roadmap-section">
+            <!-- Badge -->
+            <div class="badge-title">
+               <h2>Trending Domains</h2>
+               <div class="badge hot">
+                  <span>
+                     <i class="ri-fire-line"></i>
+                  </span>
+                  <span>Hot</span>
+               </div>
+            </div>
+
+            <!-- Title -->
+            <h2>Discover Job Roles That Fit Yo</h2>
+            <p>Click any role to see the skills, growth path, and opportunities you need to succeed.</p>
+
+            <!-- Card Grid -->
+            <div class="card-grid">
+               <a href="pages/ai&ml.html">
+                  <div class="card frontend">
+                     <div class="icon"><i class="ri-openai-line"></i>
+                     </div>
+                     <h3>AI & ML Developer</h3>
+                  </div>
+               </a>
+
+               <a href="pages/bchain.html">
+                  <div class="card backend">
+                     <div class="icon"><i class="ri-arrow-right-line"></i></div>
+                     <h3>Blackchain Developer</h3>
+                  </div>
+               </a>
+
+               <a href="pages/fullstack.html">
+                  <div class="card fullstack">
+                     <div class="icon"><i class="ri-code-line"></i></div>
+                     <h3>Full Stack Developer</h3>
+                  </div>
+               </a>
+               <a href="pages/cloudEng.html">
+                  <div class="card cloud">
+                     <div class="icon"><i class="ri-cloud-line"></i></div>
+                     <h3>Cloud Engineer</h3>
+                  </div>
+               </a>
+               <a href="pages/productDesign.html">
+                  <div class="card product">
+                     <div class="icon"><i class="ri-box-3-line"></i></div>
+                     <h3>Product Designer</h3>
+                  </div>
+               </a>
+
+               <div class="card robotic">
+                  <div class="icon"><i class="ri-robot-2-line"></i></div>
+                  <h3>Robatics Engineer</h3>
+               </div>
+            </div>
+         
+            <!-- CTA Button -->
+            <a href="#" class="cta-btn">Explore All Roadmaps <i class="ri-arrow-right-line"></i></a>
+         </section>
+      </section>
+      <section class="about-section" id="section2">
+         <div class="container">
+            <!-- Badge -->
+            <div class="badge-title">
+               <h2>Explore Now</h2>
+               <div class="badge medium">
+                  <span>
+                     <i class="ri-sparkling-line"></i>
+                  </span>
+                  <span>Ready</span>
+               </div>
+            </div>
+            <h2>Your Next Career Awaits</h2>
+            <p>Don’t leave your future to guesswork. Explore a wide range of careers handpicked by our AI to align with your talents and passions. Each role offers detailed insights into what it takes to succeed, how you can grow, and related paths you may not have considered. Take your time to explore, learn, and map out a career that excites and motivates you every day.</p>
+             <a href="#" class="cta-btn">Explore Now <i class="ri-arrow-right-line"></i></a>
+         </div>
+      </section>
+      <div id="section3"></div>
+      <section class="feature-section" id="feature">
+         <section class="roadmap-section">
+            <!-- Badge -->
+            <div class="badge-title">
+               <h2>Features</h2>
+               <div class="badge">
+                  <span>
+                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M4 12C4 7.58172 7.58172 4 12 4C16.4183 4 20 7.58172 20 12C20 16.4183 16.4183 20 12 20C7.58172 20 4 16.4183 4 12ZM12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2ZM17.4571 9.45711L16.0429 8.04289L11 13.0858L8.20711 10.2929L6.79289 11.7071L11 15.9142L17.4571 9.45711Z"></path>
+                     </svg>
+                  </span>
+                  <span>Available</span>
+               </div>
+            </div>
+
+            <!-- Title -->
+            <h2>Features That Make Career Planning Easy</h2>
+            <p>Explore personalized insights and tools to guide your career decisions with confidence.</p>
+
+            <!-- Card Grid -->
+            <div class="card-grid">
+               <div class="card frontend">
+               <div class="icon"><i class="ri-gemini-line"></i></div>
+               <h3>AI-Powered Career</h3>
+               <p>Instantly find the best job roles that fit your skills with smart AI suggestions.</p>
+               </div>
+
+               <div class="card backend">
+               <div class="icon"><i class="ri-quill-pen-ai-fill"></i></div>
+               <h3>Interactive Content</h3>
+               <p>step-by-step learning paths with required tech stacks, tools, and resources to grow in your chosen role.</p>
+               </div>
+
+               <div class="card fullstack">
+               <div class="icon"><i class="ri-line-chart-line"></i></div>
+               <h3>Trending Roles</h3>
+               <p>Explore the top trending tech careers with details guides, project ideas, and portfolio tips.</p>
+               </div>
+            </div>
+         
+            <!-- CTA Button -->
+            <a href="#" class="cta-btn">Start Now <i class="ri-arrow-right-line"></i></a>
+         </section>
+      </section>
+
+      <footer id="section4">
+         <div class="container">
+            <div class="footer-text">
+            <div class="nav-logo">
+                  <div class="logo">
+                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="graduation-cap" class="lucide lucide-graduation-cap text-white text-lg"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path><path d="M22 10v6"></path><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path>
+                     </svg>
+                  </div>
+                  <a href="#">NebulaLearn</a>
+            </div>
+            <p>“AI Career Advisor – Your Path, Your Future”</p>
+            </div>
+            <div class="footer-bottom">
+               <div class="footer-link">
+               <h3>Platform</h3>
+               <ul>
+                  <li><a href="comingSoon.html">Dashboard</a></li>
+                  <li><a href="comingSoon.html">Persanalized Roadmap</a></li>
+                  <li><a href="#feature">Feature</a></li>
+               </ul>
+               </div>
+               <div class="footer-link">
+               <h3>Platform</h3>
+               <ul>
+                  <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                  <li><a href="term.html">Terms & Conditions</a></li>
+                  <li><a href="#">About US</a></li>
+                  <li><a href="contact.html">Contact Us</a></li>
+               </ul>
+               </div>
+               <div class="footer-link">
+               <h3>Platform</h3>
+               <ul>
+                  <li><a href="#">About</a></li>
+               </ul>
+               <div>
+                  <button class="button">Explore</button>
+               </div>
+               </div>
+            </div>
+            <div class="copyright">
+              <span> © <span class="year"></span> All rights received </span>
+            </div>
+         </div>
+      </footer>
+      <!-- <button class="bottom-btn" id="bottom-btn"><i class="ri-arrow-up-line"></i>
+      </button> -->
+      <!-- Script file  -->
+      <script src="src/script/script.js" defer></script>
+
+   </body>
+</html>

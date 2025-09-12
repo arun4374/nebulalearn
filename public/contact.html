@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | NebulaLearn</title>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet"/>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Inter", sans-serif;
+      background: #0b0b0b;
+      color: #eaeaea;
+      line-height: 1.6;
+      padding: 1.5rem;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 720px; /* minimized width */
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .box {
+      background: #161616;
+      padding: 1rem; /* smaller padding */
+      border-radius: 10px;
+      border: 1px solid #222;
+      transition: all 0.3s ease;
+    }
+
+    .box:hover {
+      border-color: #4da6ff;
+      box-shadow: 0 0 10px rgba(77,166,255,0.2);
+    }
+
+    .box.top {
+        border-top-right-radius: 100px;
+        border-top-left-radius: 100px;
+    }
+    .box.bottom {
+        border-bottom-right-radius: 100px;
+        border-bottom-left-radius: 100px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 1.6rem; /* reduced */
+      margin-bottom: 0.4rem;
+      color: #fff;
+    }
+
+    p {
+      text-align: center;
+      color: #aaa;
+      margin-bottom: 0.8rem;
+      font-size: 0.9rem;
+    }
+    a {
+        color: #4da6ff;
+        text-decoration: none;
+    }
+
+
+    h2 {
+      font-size: 1rem;
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #4da6ff;
+    }
+
+    /* Purpose Cards */
+    .purpose-grid {
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    .purpose-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 0.8rem;
+      background: #1f1f1f;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      transition: background 0.3s;
+    }
+
+    .purpose-card:hover {
+      background: #292929;
+    }
+
+    .purpose-icon {
+      font-size: 1.1rem; /* smaller icons */
+      color: #4da6ff;
+      min-width: 22px;
+      text-align: center;
+    }
+
+    .purpose-content strong {
+      display: block;
+      color: #fff;
+      margin-bottom: 0.15rem;
+    }
+
+    .purpose-content {
+      color: #bbb;
+      font-size: 0.85rem;
+    }
+
+    /* Contact Info */
+    .info-grid {
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    .info-item {
+      padding: 0.8rem;
+      background: #1f1f1f;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      transition: background 0.3s;
+    }
+
+    .info-item:hover {
+      background: #292929;
+    }
+
+    .info-item strong {
+      display: block;
+      color: #fff;
+      margin-bottom: 0.2rem;
+      font-size: 0.9rem;
+    }
+
+    .info-item span {
+      font-size: 0.8rem;
+      color: #bbb;
+    }
+
+    /* Social Links */
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      margin-top: 0.4rem;
+    }
+
+    .social-links a {
+      font-size: 1rem; /* smaller icons */
+      color: #bbb;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #1f1f1f;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: all 0.3s ease;
+    }
+
+    .social-links a:hover {
+      transform: scale(1.05);
+      color: #4da6ff;
+      background: #2b2b2b;
+    }
+
+    @media (min-width: 600px) {
+      .purpose-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .info-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <div class="box top" style="text-align:center;">
+      <h1>Get in Touch</h1>
+      <p>We’d love to hear from you. Choose a purpose or connect with us below.</p>
+    </div>
+
+    <!-- Purpose Cards -->
+    <div class="box">
+      <h2><i class="fas fa-tasks"></i> Contact Purpose</h2>
+      <div class="purpose-grid">
+        <div class="purpose-card">
+          <div class="purpose-icon">🐞</div>
+          <div class="purpose-content">
+            <strong>Bug Report</strong>
+            Found an issue? Help us fix it faster.
+          </div>
+        </div>
+        <div class="purpose-card">
+          <div class="purpose-icon">💡</div>
+          <div class="purpose-content">
+            <strong>Feature Ideas</strong>
+            Suggest new features to improve our platform.
+          </div>
+        </div>
+        <div class="purpose-card">
+          <div class="purpose-icon">📝</div>
+          <div class="purpose-content">
+            <strong>Content Mismatch</strong>
+            Report incorrect or outdated information.
+          </div>
+        </div>
+        <div class="purpose-card">
+          <div class="purpose-icon">⚙️</div>
+          <div class="purpose-content">
+            <strong>Technical Help</strong>
+            Facing issues? Get assistance from our team.
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="box">
+    <h2><i class="fas fa-address-book"></i> Contact Info</h2>
+    <div class="info-grid">
+        <div class="info-item">
+        <strong>Email</strong>
+        <span>arundev4374@gmail.com</span>
+        </div>
+        <div class="info-item">
+        <strong>Support</strong>
+        <span><a href="#">Help Center</a></span>
+        </div>
+        <div class="info-item">
+        <strong>Community</strong>
+        <span><a href="#">Join Discord</a></span>
+        </div>
+    </div>
+    </div>
+
+
+
+    <div class="box bottom" style="text-align:center;">
+      <h2><i class="fas fa-share-alt"></i> Connect With Us</h2>
+      <div class="social-links">
+        <a href="https://linkedin.com/in/arunkumar4374"><i class="ri-linkedin-fill"></i></a>
+        <a href="https://github.com/arun4374"><i class="ri-github-fill"></i></a>
+        <a href="#"><i class="ri-instagram-line"></i></a>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
